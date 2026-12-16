@@ -168,4 +168,4 @@ Details: `generated/b03_model_comparison/summary.md`, `research/m2_llm_engine.md
 | **Total** | | **14/18** | **13/18** | |
 
 ² 1 of 3 has no OpenMP (safe abstention: correct, no speedup). Correctness = M1's `test_<kernel>` at 1/2/4/8 threads
-(temporary M2 check, not M3/M4). Details: `generated/v4_all_kernels/summary.md`.
+(temporary M2 check, not M3/M4). Details: `generated/v4_all_kernels/summary.md`
