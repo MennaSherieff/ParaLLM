@@ -1,0 +1,27 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# C compiled files
+*.o
+*.out
+*.exe
+*.so
+
+# Generated binaries
+build/
+
+# Environment secrets
+.env
+
+# Editor
+.vscode/
+
+# Temporary profiling
+gmon.out
+
+# OS
+.DS_Store
+Thumbs.db
