@@ -1,0 +1,216 @@
+{
+  "run_id": "b03cmp-20261216-104824",
+  "kernel": "array_sum",
+  "seeds": [
+    2,
+    3
+  ],
+  "records": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "seed": 2,
+      "generation_id": 2,
+      "run_id": "b03cmp-20261216-104824",
+      "retry": 0,
+      "generated": true,
+      "llm_ok": true,
+      "reason": null,
+      "api_error": null,
+      "gen_s": 1.028,
+      "load_s": 7.988,
+      "tok_per_s": 83.66,
+      "out_tokens": 86,
+      "free_ram_gb": 1.47,
+      "warnings": [
+        "ANALYSIS comment missing"
+      ],
+      "ps": {
+        "size_gb": 1.29,
+        "vram_gb": 1.29,
+        "gpu_pct": 100,
+        "cpu_pct": 0,
+        "context": 8192
+      },
+      "candidate": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\b03cmp-20261216-104824\\qwen2.5-coder_1.5b\\array_sum\\gen2\\attempt1.json",
+      "compiled": true,
+      "correct": true,
+      "validation": {
+        "1": "PASS",
+        "2": "PASS",
+        "4": "PASS",
+        "8": "PASS"
+      }
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "seed": 3,
+      "generation_id": 3,
+      "run_id": "b03cmp-20261216-104824",
+      "retry": 0,
+      "generated": true,
+      "llm_ok": true,
+      "reason": null,
+      "api_error": null,
+      "gen_s": 1.098,
+      "load_s": 0.0,
+      "tok_per_s": 78.32,
+      "out_tokens": 86,
+      "free_ram_gb": 1.0,
+      "warnings": [
+        "ANALYSIS comment missing"
+      ],
+      "ps": {
+        "size_gb": 1.29,
+        "vram_gb": 1.29,
+        "gpu_pct": 100,
+        "cpu_pct": 0,
+        "context": 8192
+      },
+      "candidate": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\b03cmp-20261216-104824\\qwen2.5-coder_1.5b\\array_sum\\gen3\\attempt1.json",
+      "compiled": true,
+      "correct": true,
+      "validation": {
+        "1": "PASS",
+        "2": "PASS",
+        "4": "PASS",
+        "8": "PASS"
+      }
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "seed": 2,
+      "generation_id": 2,
+      "run_id": "b03cmp-20261216-104824",
+      "retry": 0,
+      "generated": true,
+      "llm_ok": true,
+      "reason": null,
+      "api_error": null,
+      "gen_s": 3.245,
+      "load_s": 9.083,
+      "tok_per_s": 49.31,
+      "out_tokens": 160,
+      "free_ram_gb": 1.6,
+      "warnings": [],
+      "ps": {
+        "size_gb": 2.32,
+        "vram_gb": 2.32,
+        "gpu_pct": 100,
+        "cpu_pct": 0,
+        "context": 8192
+      },
+      "candidate": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\b03cmp-20261216-104824\\qwen2.5-coder_3b\\array_sum\\gen2\\attempt1.json",
+      "compiled": true,
+      "correct": true,
+      "validation": {
+        "1": "PASS",
+        "2": "PASS",
+        "4": "PASS",
+        "8": "PASS"
+      }
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "seed": 3,
+      "generation_id": 3,
+      "run_id": "b03cmp-20261216-104824",
+      "retry": 0,
+      "generated": true,
+      "llm_ok": true,
+      "reason": null,
+      "api_error": null,
+      "gen_s": 4.255,
+      "load_s": 0.0,
+      "tok_per_s": 49.35,
+      "out_tokens": 210,
+      "free_ram_gb": 1.29,
+      "warnings": [],
+      "ps": {
+        "size_gb": 2.32,
+        "vram_gb": 2.32,
+        "gpu_pct": 100,
+        "cpu_pct": 0,
+        "context": 8192
+      },
+      "candidate": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\b03cmp-20261216-104824\\qwen2.5-coder_3b\\array_sum\\gen3\\attempt1.json",
+      "compiled": true,
+      "correct": true,
+      "validation": {
+        "1": "PASS",
+        "2": "PASS",
+        "4": "PASS",
+        "8": "PASS"
+      }
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "seed": 2,
+      "generation_id": 2,
+      "run_id": "b03cmp-20261216-104824",
+      "retry": 0,
+      "generated": true,
+      "llm_ok": true,
+      "reason": null,
+      "api_error": null,
+      "gen_s": 31.387,
+      "load_s": 22.003,
+      "tok_per_s": 6.98,
+      "out_tokens": 219,
+      "free_ram_gb": 2.04,
+      "warnings": [
+        "ANALYSIS comment not at top"
+      ],
+      "ps": {
+        "size_gb": 5.4,
+        "vram_gb": 2.25,
+        "gpu_pct": 42,
+        "cpu_pct": 58,
+        "context": 8192
+      },
+      "candidate": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\b03cmp-20261216-104824\\qwen2.5-coder_7b\\array_sum\\gen2\\attempt1.json",
+      "compiled": true,
+      "correct": true,
+      "validation": {
+        "1": "PASS",
+        "2": "PASS",
+        "4": "PASS",
+        "8": "PASS"
+      }
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "seed": 3,
+      "generation_id": 3,
+      "run_id": "b03cmp-20261216-104824",
+      "retry": 0,
+      "generated": true,
+      "llm_ok": true,
+      "reason": null,
+      "api_error": null,
+      "gen_s": 32.972,
+      "load_s": 0.0,
+      "tok_per_s": 7.01,
+      "out_tokens": 231,
+      "free_ram_gb": 0.66,
+      "warnings": [
+        "ANALYSIS comment not at top"
+      ],
+      "ps": {
+        "size_gb": 5.4,
+        "vram_gb": 2.25,
+        "gpu_pct": 42,
+        "cpu_pct": 58,
+        "context": 8192
+      },
+      "candidate": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\b03cmp-20261216-104824\\qwen2.5-coder_7b\\array_sum\\gen3\\attempt1.json",
+      "compiled": true,
+      "correct": true,
+      "validation": {
+        "1": "PASS",
+        "2": "PASS",
+        "4": "PASS",
+        "8": "PASS"
+      }
+    }
+  ]
+}

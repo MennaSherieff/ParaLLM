@@ -1,0 +1,6 @@
+{
+  "source": "M2 V4 experiment check (temporary, not M3/M4)",
+  "compiled": false,
+  "compiler_output": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\prefix_sum\\gen3\\attempt1.c: In function 'prefix_sum_omp':\nC:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\prefix_sum\\gen3\\attempt1.c:21:60: error: 'sum' undeclared (first use in this function)\n   21 |     #pragma omp parallel for shared(input, output) private(sum)\n      |                                                            ^~~\nC:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\prefix_sum\\gen3\\attempt1.c:21:60: note: each undeclared identifier is reported only once for each function it appears in",
+  "compiler_warnings": 0
+}

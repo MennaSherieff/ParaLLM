@@ -1,0 +1,47 @@
+{
+  "code": "c\n#include <omp.h>\n#include \"../common/array_sum.h\"\n\ndouble array_sum_omp(\n    const double *input,\n    size_t n\n) {\n    double sum = 0.0;\n\n    #pragma omp parallel for reduction(+:sum)\n    for (size_t i = 0; i < n; i++) {\n        sum += input[i];\n    }\n\n    return sum;\n}\n",
+  "ok": true,
+  "reason": null,
+  "model": "qwen2.5-coder:1.5b",
+  "attempt": 1,
+  "generation_id": 1,
+  "seconds": 3.437,
+  "files": {
+    "raw": "C:\\Users\\Zakaria\\AppData\\Local\\Temp\\claude\\s\\065085016903\\scratchpad\\generated_example\\20261216-103236\\qwen2.5-coder_1.5b\\array_sum\\gen1\\attempt1.raw.txt",
+    "json": "C:\\Users\\Zakaria\\AppData\\Local\\Temp\\claude\\s\\065085016903\\scratchpad\\generated_example\\20261216-103236\\qwen2.5-coder_1.5b\\array_sum\\gen1\\attempt1.json",
+    "c": "C:\\Users\\Zakaria\\AppData\\Local\\Temp\\claude\\s\\065085016903\\scratchpad\\generated_example\\20261216-103236\\qwen2.5-coder_1.5b\\array_sum\\gen1\\attempt1.c"
+  },
+  "kernel": "array_sum",
+  "version": "V4",
+  "parent": null,
+  "run_id": "20261216-103236",
+  "timestamp": "2026-12-16T10:32:43",
+  "model_digest": "29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+  "model_id": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+  "ollama_version": "0.40.22",
+  "seed": 1,
+  "temperature": 0.2,
+  "num_ctx": 8192,
+  "num_predict": 2048,
+  "prompt_file": "prompts/parallelize.txt",
+  "prompt_sha256": "369ed19ee08a41998b5e45b85b13f17b6782935d3ecde884ccf93a9224ebfd22",
+  "load_s": 0.0,
+  "prompt_eval_s": 0.238,
+  "gen_s": 1.081,
+  "prompt_tokens": 591,
+  "out_tokens": 88,
+  "tok_per_s": 81.41,
+  "done_reason": "stop",
+  "free_ram_gb": 0.74,
+  "api_error": null,
+  "checks": {
+    "format": "pass",
+    "function_name": "pass",
+    "signature": "pass",
+    "forbidden_calls": "pass",
+    "analysis_position": "warn"
+  },
+  "warnings": [
+    "ANALYSIS comment missing"
+  ]
+}

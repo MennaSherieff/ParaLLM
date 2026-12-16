@@ -1,0 +1,60 @@
+{
+  "llm": {
+    "provider": "ollama",
+    "host": "http://localhost:11434",
+    "models": [
+      {
+        "size": "small",
+        "name": "qwen2.5-coder:1.5b",
+        "params": "1.5B",
+        "quantization": "Q4_K_M",
+        "digest": "29d8c98fa6b0",
+        "hardware": "local laptop: i5-12450H, 7.7 GB RAM, RTX 2050 4 GB"
+      },
+      {
+        "size": "medium",
+        "name": "qwen2.5-coder:3b",
+        "params": "3.1B",
+        "quantization": "Q4_K_M",
+        "digest": "4a188102020e",
+        "hardware": "local laptop: i5-12450H, 7.7 GB RAM, RTX 2050 4 GB"
+      },
+      {
+        "size": "large",
+        "name": "qwen2.5-coder:7b",
+        "params": "7.6B",
+        "quantization": "Q4_K_M",
+        "digest": "60e05f210007",
+        "hardware": "local laptop: i5-12450H, 7.7 GB RAM, RTX 2050 4 GB"
+      }
+    ],
+    "temperature": 0.2,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "timeout_seconds": 600,
+    "prompt_file": "prompts/parallelize.txt",
+    "repair_prompt_file": "prompts/repair.txt",
+    "generated_dir": "generated",
+    "optional_models": [
+      {
+        "size": "xl",
+        "name": "qwen2.5-coder:14b",
+        "params": "14B (exact count: check model card)",
+        "quantization": "Q4_K_M",
+        "digest": null,
+        "enabled": false,
+        "host": null,
+        "hardware": "Google Colab GPU (record the exact GPU type); NOT comparable with laptop timing",
+        "note": "Optional. Set host to the tunnel URL, record digest after pull, set enabled=true. Not run yet."
+      }
+    ]
+  },
+  "feedback": {
+    "max_attempts": 3
+  }
+}

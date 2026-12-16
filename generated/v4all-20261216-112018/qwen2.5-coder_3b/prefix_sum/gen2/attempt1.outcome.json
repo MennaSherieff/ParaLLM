@@ -1,0 +1,13 @@
+{
+  "source": "M2 V4 experiment check (temporary, not M3/M4)",
+  "compiled": true,
+  "compiler_output": "",
+  "compiler_warnings": 0,
+  "validation": {
+    "1": "PASS",
+    "2": "FAIL (exit 1): FAILED: Normal prefix sum",
+    "4": "FAIL (exit 1): FAILED: Normal prefix sum",
+    "8": "FAIL (exit 1): FAILED: Normal prefix sum"
+  },
+  "correct": false
+}

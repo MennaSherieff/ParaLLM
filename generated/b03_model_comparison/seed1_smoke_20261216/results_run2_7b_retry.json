@@ -1,0 +1,25 @@
+[
+ {
+  "model": "qwen2.5-coder:7b",
+  "wall_s": 62.06,
+  "load_s": 27.94,
+  "gen_s": 30.56,
+  "prompt_tokens": 591,
+  "out_tokens": 219,
+  "tok_per_s": 7.2,
+  "ps": "NAME                ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \nqwen2.5-coder:7b    dae161e27b0e    5.4 GB    58%/42% CPU/GPU    8192       llamacpp    4 minutes from now",
+  "api_error": null,
+  "n_blocks": 1,
+  "text_outside_block": false,
+  "has_omp_name": true,
+  "compile_ok": true,
+  "compile_msg": "",
+  "validate": {
+   "1": "PASS",
+   "2": "PASS",
+   "4": "PASS",
+   "8": "PASS"
+  },
+  "status": "done"
+ }
+]

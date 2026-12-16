@@ -1,0 +1,6 @@
+{
+  "source": "M2 V4 experiment check (temporary, not M3/M4)",
+  "compiled": false,
+  "compiler_output": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\prefix_sum\\gen1\\attempt1.c: In function 'prefix_sum_omp':\nC:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\prefix_sum\\gen1\\attempt1.c:13:5: error: unterminated comment\n   13 |     /* ANALYSIS:\n      |     ^\nC:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\prefix_sum\\gen1\\attempt1.c:11:5: error: expected declaration or statement at end of input\n   11 |     }\n      |     ^",
+  "compiler_warnings": 0
+}
