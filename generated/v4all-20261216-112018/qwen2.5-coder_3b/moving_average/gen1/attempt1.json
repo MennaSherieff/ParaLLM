@@ -1,0 +1,53 @@
+{
+  "code": "#include \"../common/moving_average.h\"\n#include <omp.h>\n\nvoid moving_average_omp(\n    const double *input,\n    double *output,\n    size_t n,\n    size_t window_size\n) {\n    if (input == NULL || output == NULL ||\n        window_size == 0 || window_size > n) {\n        return;\n    }\n\n    size_t output_size = n - window_size + 1;\n\n    /* ANALYSIS: \n     * The kernel computes the moving average of an input array. Each output element\n     * is the average of a window of consecutive elements in the input array.\n     * \n     * Dependencies:\n     * - The inner loop (j) depends on the outer loop (i) because the sum of the\n     *   window is calculated for each output element.\n     * - The inner loop (j) also depends on the previous iteration of the outer loop\n     *   (i) because the sum is updated in place.\n     * \n     * Parallelization decisions:\n     * - The inner loop (j) can be parallelized because it does not depend on the\n     *   previous iterations of the outer loop (i) and does not modify shared data.\n     * - The outer loop (i) cannot be parallelized because it depends on the inner loop\n     *   (j) and modifies shared data (output[i]).\n     * \n     * The overhead of parallelization is justified because the inner loop is\n     * computationally intensive and the window size is typically small compared to the\n     * input size.\n     */\n\n    #pragma omp parallel for shared(output) private(sum)\n    for (size_t i = 0; i < output_size; i++) {\n        double sum = 0.0;\n\n        #pragma omp parallel for reduction(+:sum)\n        for (size_t j = 0; j < window_size; j++) {\n            sum += input[i + j];\n        }\n\n        output[i] = sum / window_size;\n    }\n}\n",
+  "ok": true,
+  "reason": null,
+  "model": "qwen2.5-coder:3b",
+  "attempt": 1,
+  "generation_id": 1,
+  "seconds": 11.159,
+  "files": {
+    "prompt": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\moving_average\\gen1\\attempt1.prompt.txt",
+    "raw": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\moving_average\\gen1\\attempt1.raw.txt",
+    "json": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\moving_average\\gen1\\attempt1.json",
+    "c": "C:\\Users\\Zakaria\\Downloads\\parallel\\ParaLLM\\generated\\v4all-20261216-112018\\qwen2.5-coder_3b\\moving_average\\gen1\\attempt1.c"
+  },
+  "kernel": "moving_average",
+  "version": "V4",
+  "parent": null,
+  "run_id": "v4all-20261216-112018",
+  "timestamp": "2026-12-16T11:22:16",
+  "model_digest": "4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba",
+  "model_id": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+  "ollama_version": "0.40.22",
+  "seed": 1,
+  "temperature": 0.2,
+  "num_ctx": 8192,
+  "num_predict": 2048,
+  "prompt_file": "prompts/parallelize.txt",
+  "prompt_sha256": "369ed19ee08a41998b5e45b85b13f17b6782935d3ecde884ccf93a9224ebfd22",
+  "repair_prompt_sha256": "68b75488c3c4d54e0a6edb183da7576c598a0b0c97db23d7aecf8f474c142a8c",
+  "filled_prompt_sha256": "3385896e50e658fe9f1ac0bccf0f9fabe64646deb77862d23182bf5d4dc560b6",
+  "host": "http://localhost:11434",
+  "hardware": "local laptop: i5-12450H, 7.7 GB RAM, RTX 2050 4 GB",
+  "load_s": 0.0,
+  "prompt_eval_s": 0.46,
+  "gen_s": 8.611,
+  "prompt_tokens": 675,
+  "out_tokens": 421,
+  "tok_per_s": 48.89,
+  "done_reason": "stop",
+  "free_ram_gb": 1.71,
+  "api_error": null,
+  "checks": {
+    "format": "pass",
+    "function_name": "pass",
+    "signature": "pass",
+    "forbidden_calls": "pass",
+    "analysis_position": "warn"
+  },
+  "warnings": [
+    "ANALYSIS comment not at top"
+  ],
+  "checks_scope": "LLM-side checks only (format, name, signature, forbidden calls). Not compiled and not validated: that is Member 3 / Member 4."
+}

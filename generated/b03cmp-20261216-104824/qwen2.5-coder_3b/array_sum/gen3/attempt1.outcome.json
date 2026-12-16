@@ -1,0 +1,12 @@
+{
+  "source": "M2 B03 experiment check (temporary, not M3/M4)",
+  "compiled": true,
+  "compiler_output": "",
+  "validation": {
+    "1": "PASS",
+    "2": "PASS",
+    "4": "PASS",
+    "8": "PASS"
+  },
+  "correct": true
+}

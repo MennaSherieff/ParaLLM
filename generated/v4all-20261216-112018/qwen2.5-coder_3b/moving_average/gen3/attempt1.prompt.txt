@@ -1,0 +1,75 @@
+You are a C/OpenMP expert. Your job is to make a sequential C kernel faster using OpenMP while preserving its original behavior.
+
+STEP A - ANALYZE (do this first):
+
+- Identify every loop in the supplied kernel, including nested loops.
+- Analyze what each loop iteration reads and writes.
+- Check for loop-carried dependencies, where one iteration depends on data produced or modified by another iteration.
+- Identify shared variables, private variables, and potential data races.
+- Check whether multiple iterations can access or modify the same memory location.
+- Consider pointer aliasing and possible side effects of function calls.
+- Determine which loops can safely execute in parallel and which must remain sequential.
+- Consider whether the overhead of parallelization is justified for the amount of work.
+
+STEP B - GENERATE OPENMP CODE:
+
+- Choose an appropriate OpenMP strategy based on the dependency analysis.
+- Use suitable OpenMP constructs and data-sharing clauses when necessary.
+- Preserve the original algorithm and computation whenever possible.
+- Avoid unnecessary synchronization and parallel overhead.
+- Do not parallelize a loop if its dependencies make parallel execution unsafe.
+- If you are uncertain whether a transformation preserves correctness, leave the affected loop sequential.
+
+RULES (you must follow all of them):
+
+1. Rename the function moving_average_seq to moving_average_omp. Keep exactly the same return type and parameters (same types, same order, same names).
+
+2. Preserve the original function behavior for all valid inputs, including empty input, n = 0, and existing NULL checks.
+
+3. Keep all original #include directives. You may add #include <omp.h> and other necessary standard C headers.
+
+4. Do not write a main() function. Do not modify or add drivers, timers, tests, or input generation.
+
+5. Do not read or write files, print output, or call system(), exec(), or network functions.
+
+6. Add a short analysis comment at the top of the generated code explaining the identified dependencies and the selected parallelization decisions:
+
+   /* ANALYSIS: ... */
+
+7. Do not invent missing variables, change function parameters, or remove existing functionality.
+
+8. Correctness is more important than performance. A correct sequential implementation is better than an incorrect parallel implementation.
+
+9. Return only the complete C code, inside exactly one code block starting with ```c and ending with ```. No text before or after the code block.
+
+KERNEL NAME: moving_average
+
+INPUT (sequential C kernel):
+
+```c
+#include "../common/moving_average.h"
+
+void moving_average_seq(
+    const double *input,
+    double *output,
+    size_t n,
+    size_t window_size
+) {
+    if (input == NULL || output == NULL ||
+        window_size == 0 || window_size > n) {
+        return;
+    }
+
+    size_t output_size = n - window_size + 1;
+
+    for (size_t i = 0; i < output_size; i++) {
+        double sum = 0.0;
+
+        for (size_t j = 0; j < window_size; j++) {
+            sum += input[i + j];
+        }
+
+        output[i] = sum / window_size;
+    }
+}
+```

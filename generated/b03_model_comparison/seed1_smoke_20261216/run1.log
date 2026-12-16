@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:1.5b",
+ "wall_s": 15.6,
+ "load_s": 11.48,
+ "gen_s": 1.3,
+ "prompt_tokens": 591,
+ "out_tokens": 88,
+ "tok_per_s": 67.7,
+ "ps": "NAME                  ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen2.5-coder:1.5b    d7372fd82851    1.4 GB    100% GPU     8192       llamacpp    4 minutes from now",
+ "n_blocks": 1,
+ "text_outside_block": false,
+ "has_omp_name": true,
+ "compile_ok": false,
+ "compile_msg": "C:\\Users\\Zakaria\\AppData\\Local\\Temp\\claude\\s\\065085016903\\scratchpad\\smoke\\qwen2.5-coder_1.5b\\array_sum_omp.c:1:2: error: expected ';' before 'typedef'\n    1 | c\n      |  ^\n      |  ;",
+ "status": "done"
+}
+{
+ "model": "qwen2.5-coder:3b",
+ "wall_s": 16.91,
+ "load_s": 10.13,
+ "gen_s": 4.03,
+ "prompt_tokens": 591,
+ "out_tokens": 157,
+ "tok_per_s": 39.0,
+ "ps": "NAME                ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen2.5-coder:3b    f72c60cabf62    2.3 GB    100% GPU     8192       llamacpp    4 minutes from now",
+ "n_blocks": 1,
+ "text_outside_block": false,
+ "has_omp_name": true,
+ "compile_ok": true,
+ "compile_msg": "",
+ "validate": {
+  "1": "PASS",
+  "2": "PASS",
+  "4": "PASS",
+  "8": "PASS"
+ },
+ "status": "done"
+}

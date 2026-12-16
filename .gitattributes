@@ -1,0 +1,2 @@
+# Keep saved LLM attempts byte-for-byte (no line-ending conversion)
+generated/** -text
