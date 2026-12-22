@@ -1,4 +1,5 @@
 import subprocess
+from tempfile import mkdtemp
 from pathlib import Path
 
 
@@ -18,7 +19,8 @@ def get_compile_flags(version, threads=4):
 
     else:
         raise ValueError(f"Unsupported version: {version}")
-    
+
+
 # Execute compilation command
 def compile_code(command, timeout=30):
 
@@ -54,6 +56,8 @@ def compile_code(command, timeout=30):
             "stdout": "",
             "stderr": "Compiler not found."
         }
+
+
 def compile_kernel(kernel, version, threads=4, candidate_file=None):
 
     flags = get_compile_flags(version, threads)
@@ -72,12 +76,19 @@ def compile_kernel(kernel, version, threads=4, candidate_file=None):
     if version == "V2":
         name += f"_t{threads}"
 
-    output_file = f"build/{name}.exe"
-    object_file = f"build/{name}.o"
+    # Keep each build separate, even when V5 is repaired twice.
+    directory = Path(mkdtemp(prefix=f"{name}_", dir="build"))
+    output_file = str(directory / f"{name}.exe")
+    object_file = str(directory / f"{name}.o")
+    report = directory / "parloops.txt" if version == "V2" else None
 
     # V1: Sequential
     # V2: GCC Automatic Parallelization
     if version in ["V1", "V2"]:
+
+        # The driver must never inherit automatic loop parallelization.
+        if report is not None:
+            flags.append(f"-fdump-tree-parloops-details={report}")
 
         # Step 1: Compile kernel separately
         command = [
@@ -92,6 +103,8 @@ def compile_kernel(kernel, version, threads=4, candidate_file=None):
 
         result = compile_code(command)
 
+        kernel_result = result
+        result["report"] = str(report) if report and report.is_file() else None
         if not result["success"]:
             result["executable"] = None
             return result
@@ -123,7 +136,8 @@ def compile_kernel(kernel, version, threads=4, candidate_file=None):
             "-o",
             output_file
         ]
-            # V4: LLM Generated
+
+    # V4: LLM Generated
     # V5: LLM Repaired
     elif version in ["V4", "V5"]:
 
@@ -151,8 +165,10 @@ def compile_kernel(kernel, version, threads=4, candidate_file=None):
     # Execute final compilation/linking
     result = compile_code(command)
 
+    if version in ("V1", "V2"):
+        result["stdout"] = kernel_result["stdout"] + result["stdout"]
+        result["stderr"] = kernel_result["stderr"] + result["stderr"]
+    result["report"] = str(report) if report and report.is_file() else None
     result["executable"] = output_file if result["success"] else None
 
     return result
-
-# Temporary testing

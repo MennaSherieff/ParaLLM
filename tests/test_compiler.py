@@ -182,3 +182,11 @@ def test_missing_candidate(version):
     with pytest.raises(ValueError):
         compile_kernel("array_sum", version)
         
+
+def test_v2_separate_reports():
+    results = [compile_kernel("array_sum", "V2", threads=4) for _ in range(2)]
+    assert all(r["success"] for r in results), results
+    reports = [Path(r["report"]) for r in results]
+    assert reports[0] != reports[1]
+    assert all(p.stat().st_size > 0 for p in reports)
+    assert all(Path(r["executable"]).exists() for r in results)

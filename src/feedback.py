@@ -1,7 +1,10 @@
+import json
+import re
 from pathlib import Path
+from uuid import uuid4
+
 from src import llm
 from src.compiler import compile_kernel
-import json
 
 
 def build_diagnostics(candidate, compilation=None, validation=None):
@@ -50,14 +53,24 @@ def save_logs(kernel, run_id, logs):
     return str(log_file)
 
 
-def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
+def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None,
+                      *, run_id=None, generation_id=1, model=None):
+    """Pass a validator(executable) returning success (bool) and message (str).
+    M4 can bind reference data and test cases using a closure or functools.partial.
+    Use a fresh run_id when repeating the same kernel, model and generation.
+    """
+    run_id = run_id or uuid4().hex[:16]
+    if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*", run_id):
+        raise ValueError("Use a simple run_id without path separators.")
 
     # Read original sequential code
     source_file = Path(f"benchmarks/sequential/{kernel}.c")
     source_code = source_file.read_text(encoding="utf-8")
 
     # Maximum number of attempts
-    max_attempts = 3
+    max_attempts = min(3, llm.load_config()["feedback"]["max_attempts"])
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be positive.")
 
     # Logging
     logs = []
@@ -66,10 +79,18 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
     candidate = llm.generate(
         kernel,
         source_code,
-        generation_id=1,
+        generation_id=generation_id,
+        run_id=run_id,
+        model=model,
         client=client,
         generated_dir=generated_dir
     )
+
+    # A new log per invocation, including calls using separate temporary M2 roots.
+    model_name = re.sub(r"[^A-Za-z0-9._-]", "_", candidate.model)
+    log_id = f"{run_id}_{model_name}_gen{generation_id}_{uuid4().hex[:8]}"
+    metadata = {"kernel": kernel, "run_id": run_id, "model": candidate.model,
+                "generation_id": generation_id}
 
     for attempt in range(1, max_attempts + 1):
 
@@ -84,15 +105,16 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
 
             # Logging: Generation failure
             logs.append({
+                **metadata,
                 "attempt": attempt,
                 "version": version,
                 "stage": "generation",
-                "compiled": False,
+                "compiled": None,
                 "reason": candidate.reason,
                 "diagnostics": diagnostics
             })
 
-            save_logs(kernel, candidate.run_id, logs)
+            log_file = save_logs(kernel, log_id, logs)
 
             # API error or LLM timeout
             if candidate.reason in (llm.API_ERROR, llm.TIMEOUT):
@@ -112,17 +134,19 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
 
             # Logging: Compilation result
             logs.append({
+                **metadata,
                 "attempt": attempt,
                 "version": version,
                 "stage": "compilation",
+                "candidate_file": str(candidate.files["c"]),
+                "executable": compilation["executable"],
                 "compiled": compilation["success"],
                 "returncode": compilation["returncode"],
                 "diagnostics": compilation["stderr"]
             })
 
-            save_logs(kernel, candidate.run_id, logs)
+            log_file = save_logs(kernel, log_id, logs)
 
-            # Compilation successful
             # Compilation successful
             if compilation["success"]:
 
@@ -135,16 +159,24 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
                     compilation["executable"]
                 )
 
+                if (not isinstance(validation, dict)
+                        or not isinstance(validation.get("success"), bool)
+                        or not isinstance(validation.get("message"), str)):
+                    raise ValueError("Validator must return success (bool) and message (str).")
+
                 # Logging validation result
+                logs[-1]["stage"] = "validation"
                 logs[-1]["validated"] = validation["success"]
                 logs[-1]["validation_message"] = validation["message"]
 
-                save_logs(kernel, candidate.run_id, logs)
+                log_file = save_logs(kernel, log_id, logs)
 
                 # Validation successful
                 if validation["success"]:
 
                     return {
+                        **metadata,
+                        "log_file": log_file,
                         "success": True,
                         "stage": "validated",
                         "attempts": attempt,
@@ -173,6 +205,9 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
                 if compilation["returncode"] is None:
 
                     return {
+                        **metadata,
+                        "log_file": log_file,
+                        "source_code": source_code,
                         "success": False,
                         "stage": "compiler_error",
                         "attempts": attempt,
@@ -180,7 +215,7 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
                         "fallback": False,
                         "executable": None,
                         "diagnostics": diagnostics
-                    }            
+                    }
 
         # Repair candidate if attempts remain
         if attempt < max_attempts:
@@ -208,6 +243,8 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
 
     # Logging: Sequential fallback
     logs.append({
+        **metadata,
+        "executable": fallback["executable"],
         "version": "V1",
         "stage": "fallback",
         "compiled": fallback["success"],
@@ -215,9 +252,11 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
         "diagnostics": fallback["stderr"]
     })
 
-    save_logs(kernel, candidate.run_id, logs)
+    log_file = save_logs(kernel, log_id, logs)
 
     return {
+        **metadata,
+        "log_file": log_file,
         "success": False,
         "stage": "fallback",
         "attempts": attempt,
@@ -229,4 +268,3 @@ def run_feedback_loop(kernel, client=None, generated_dir=None, validator=None):
         "diagnostics": diagnostics,
         "fallback_error": fallback["stderr"]
     }
-

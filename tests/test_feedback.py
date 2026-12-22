@@ -1,3 +1,4 @@
+from pathlib import Path
 import json
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -355,3 +356,66 @@ def test_compiler_failure(candidate, error):
         assert error in result["diagnostics"]
 
         repair.assert_not_called()
+
+def replay(tmp_path, *responses, **options):
+    """Use M2 and GCC offline. Mock M4 only, without executing generated code."""
+    client = llm.ReplayClient(list(responses))
+    validator = options.pop("validator", Mock(return_value={"success": True, "message": "OK"}))
+    return run_feedback_loop("array_sum", client=client, generated_dir=tmp_path,
+                             validator=validator, **options)
+
+
+def fixture_text(name):
+    return Path(f"tests/fixtures/llm/{name}.txt").read_text(encoding="utf-8")
+
+
+def test_repeat_kernel_in_same_process(tmp_path):
+    good = fixture_text("good")
+    first = replay(tmp_path, good)
+    second = replay(tmp_path, good)
+    assert first["run_id"] != second["run_id"]
+    for key in ("executable", "log_file"):
+        assert first[key] != second[key]
+        assert all(Path(r[key]).is_file() for r in (first, second))
+
+
+def test_shared_run_keeps_models_and_generations(tmp_path):
+    good = fixture_text("good")
+    results = [
+        replay(tmp_path, good, run_id="trial", model=model, generation_id=gen)
+        for model, gen in [("qwen2.5-coder:1.5b", 1), ("qwen2.5-coder:1.5b", 2),
+                           ("qwen2.5-coder:3b", 1)]
+    ]
+    assert len({r["log_file"] for r in results}) == 3
+    for result in results:
+        entry = json.loads(Path(result["log_file"]).read_text(encoding="utf-8"))[0]
+        for key in ("model", "generation_id", "run_id", "executable"):
+            assert entry[key] == result[key]
+
+
+def test_both_v5_builds_survive(tmp_path):
+    fixed = fixture_text("fixed_repair")
+    validator = Mock(side_effect=[
+        {"success": False, "message": "Mismatch 1"},
+        {"success": False, "message": "Mismatch 2"},
+        {"success": True, "message": "OK"}
+    ])
+    result = replay(tmp_path, fixture_text("good"), fixed, fixed, validator=validator)
+    entries = json.loads(Path(result["log_file"]).read_text(encoding="utf-8"))
+    assert [e["version"] for e in entries] == ["V4", "V5", "V5"]
+    assert [e["validated"] for e in entries] == [False, False, True]
+    assert len({e["executable"] for e in entries}) == 3
+    assert all(Path(e["executable"]).is_file() for e in entries)
+
+
+def test_duplicate_explicit_generation_is_protected(tmp_path):
+    good = fixture_text("good")
+    first = replay(tmp_path, good, run_id="duplicate")
+    with pytest.raises(FileExistsError):
+        replay(tmp_path, good, run_id="duplicate")
+    assert Path(first["executable"]).exists()
+
+
+def test_validator_contract(tmp_path):
+    with pytest.raises(ValueError, match="Validator must return"):
+        replay(tmp_path, fixture_text("good"), validator=Mock(return_value={"success": "False"}))
