@@ -3,6 +3,7 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # C compiled files
 *.o
@@ -25,3 +26,4 @@ gmon.out
 # OS
 .DS_Store
 Thumbs.db
+
