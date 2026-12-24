@@ -1,0 +1,102 @@
+You are a C/OpenMP expert. An earlier OpenMP version of a sequential C kernel FAILED. Your job is to fix it while preserving the original behavior.
+
+This is attempt 2 of 3.
+
+STEP A - FIND THE CAUSE:
+
+- Read the error message below. It comes from the GCC compiler or from our correctness test.
+- Compare the failed version with the original sequential kernel.
+- Find the cause of the failure, for example a syntax error, a missing or wrong data-sharing clause, a data race, a loop-carried dependency, or a change in behavior.
+
+STEP B - FIX THE CODE:
+
+- Fix the cause of the failure. Keep the parts of the failed version that are correct.
+- If a loop cannot be made parallel safely, make that loop sequential again.
+- If you are uncertain whether a transformation preserves correctness, leave the affected loop sequential.
+
+RULES (you must follow all of them):
+
+1. The function must be called prefix_sum_omp. Keep exactly the same return type and parameters as prefix_sum_seq in the original kernel (same types, same order, same names).
+
+2. Preserve the original function behavior for all valid inputs, including empty input, n = 0, and existing NULL checks.
+
+3. Keep all original #include directives. You may add #include <omp.h> and other necessary standard C headers.
+
+4. Do not write a main() function. Do not modify or add drivers, timers, tests, or input generation. Do not hide or suppress the error.
+
+5. Do not read or write files, print output, or call system(), exec(), or network functions.
+
+6. Add a short comment at the top of the generated code explaining what caused the failure and what you changed:
+
+   /* FIX: ... */
+
+7. Do not invent missing variables, change function parameters, or remove existing functionality.
+
+8. Correctness is more important than performance. A correct sequential implementation is better than an incorrect parallel implementation.
+
+9. Return only the complete C code, inside exactly one code block starting with ```c and ending with ```. No text before or after the code block.
+
+KERNEL NAME: prefix_sum
+
+ORIGINAL SEQUENTIAL KERNEL (the correct reference):
+
+```c
+#include "../common/prefix_sum.h"
+
+void prefix_sum_seq(
+    const double *input,
+    double *output,
+    size_t n
+) {
+    if (input == NULL || output == NULL || n == 0) {
+        return;
+    }
+
+    double sum = 0.0;
+
+    for (size_t i = 0; i < n; i++) {
+        sum += input[i];
+        output[i] = sum;
+    }
+}
+```
+
+FAILED OPENMP VERSION:
+
+```c
+/* ANALYSIS: 
+   - The kernel performs a simple prefix sum operation on an array of doubles.
+   - There are no loop-carried dependencies or shared variables.
+   - The loop does not access or modify the same memory location multiple times.
+   - The loop can be executed in parallel without affecting the correctness of the result.
+   - The overhead of parallelization is not justified for this small operation.
+*/
+
+#include "../common/prefix_sum.h"
+#include <omp.h>
+
+void prefix_sum_omp(
+    const double *input,
+    double *output,
+    size_t n
+) {
+    if (input == NULL || output == NULL || n == 0) {
+        return;
+    }
+
+    double sum = 0.0;
+
+    #pragma omp parallel for reduction(+:sum)
+    for (size_t i = 0; i < n; i++) {
+        sum += input[i];
+        output[i] = sum;
+    }
+}
+```
+
+ERROR MESSAGE:
+
+```
+Validation failed:
+9/12 runs failed. threads=2, repeat=1: FAILED: Normal prefix sum
+```
