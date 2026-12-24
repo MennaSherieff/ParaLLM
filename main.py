@@ -188,7 +188,7 @@ def benchmark_stage(kernels, size_names, threads, runs, seed, out):
                 if not r["success"]:
                     fresh = bm.measure(v1, size, 1, seed, runs)
                     rec.add(meta, fresh, size, seed, 1, "confirm")
-                    rec.summarize(meta, fresh, seq, size_name, size, "selected", 1, "sequential fallback")
+                    rec.summarize(meta, fresh, fresh, size_name, size, "selected", 1, "sequential fallback")
                     continue
                 exe, _ = bm.build(kernel, "V5", build_root / f"{tag}_V5", candidate=r["final_file"])
                 tuned = {}

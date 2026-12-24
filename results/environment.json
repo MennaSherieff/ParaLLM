@@ -1,13 +1,14 @@
 {
-  "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
-  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
-  "logical_cpus": 2,
-  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
-  "gpu": "Tesla T4",
-  "time": "2026-12-24 20:53:34",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz",
+  "logical_cpus": 4,
+  "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "gpu": "",
+  "time": "2026-12-24 23:47:27",
   "threads": [
     1,
-    2
+    2,
+    4
   ],
   "runs": 5,
   "seed": 42
