@@ -1,0 +1,41 @@
+```c
+#include "../common/histogram.h"
+#include <omp.h>
+
+void histogram_omp(
+    const unsigned char *input,
+    size_t *histogram,
+    size_t n
+) {
+    if (histogram == NULL) {
+        return;
+    }
+
+    /* Initialize histogram */
+    for (size_t i = 0; i < HISTOGRAM_BINS; i++) {
+        histogram[i] = 0;
+    }
+
+    if (input == NULL) {
+        return;
+    }
+
+    /* Count occurrences in parallel */
+    #pragma omp parallel for reduction(+:histogram[0:HISTOGRAM_BINS])
+    for (size_t i = 0; i < n; i++) {
+        histogram[input[i]]++;
+    }
+}
+```
+
+/* ANALYSIS: 
+- The kernel counts the occurrences of each byte in the input array and stores the results in a histogram array.
+- The input array and histogram array are both shared resources, and there are no loop-carried dependencies.
+- The loop that counts occurrences can be safely parallelized because it does not depend on the results of previous iterations.
+- The reduction clause is used to sum up the counts in the histogram array across all threads.
+- The overhead of parallelization is justified for the amount of work, as counting the occurrences of each byte is a relatively simple operation.
+- The original function behavior is preserved, including handling of NULL inputs and empty input.
+- No unnecessary synchronization or parallel overhead is introduced.
+- The function is written in a way that is easy to understand and maintain.
+- The correctness of the sequential implementation is preserved, and the parallel implementation is only used when it is safe to do so.
+*/
