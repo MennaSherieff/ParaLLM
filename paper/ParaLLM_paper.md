@@ -1,6 +1,6 @@
 # ParaLLM: Feedback-Driven Automatic Parallelization of C Kernels with OpenMP
 
-**Authors:** ParaLLM project team (insert the five verified names and affiliations before submission)
+**Authors:** Menna Sherief, Mazen Ahmed Refaei, Ohoud Khaled Abdelazeem, Mohanad Elbehairy, and Zakaria Ahmed Zakaria Hamed
 
 ## Abstract
 

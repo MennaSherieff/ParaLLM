@@ -70,7 +70,7 @@ def build_pdf():
 
 
 SLIDES = [
-    ("ParaLLM", "Feedback-driven automatic parallelization of C kernels with OpenMP\nProject team | CSCI465/ECEN433 | Fall 2026"),
+    ("ParaLLM", "Feedback-driven automatic parallelization of C kernels with OpenMP\nMenna Sherief | Mazen Ahmed Refaei | Ohoud Khaled Abdelazeem\nMohanad Elbehairy | Zakaria Ahmed Zakaria Hamed"),
     ("Problem and goal", "Parallel loops need correct dependence and data-sharing decisions.\nGoal: propose OpenMP automatically, reject wrong code, and measure only valid implementations."),
     ("Six kernels", "Vector addition: independent iterations\nMatrix multiplication: output-row parallelism\nArray sum: reduction\nMoving average: stencil\nPrefix sum: loop-carried dependence\nHistogram: conflicting updates"),
     ("Five comparison methods", "V1 sequential reference\nV2 GCC automatic parallelization\nV3 manual OpenMP\nV4 LLM first attempt\nV5 bounded repair + validated thread selection"),
