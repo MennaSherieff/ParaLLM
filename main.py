@@ -40,7 +40,12 @@ def environment():
     if Path("/proc/cpuinfo").is_file():
         found = re.search(r"model name\s*:\s*(.*)", Path("/proc/cpuinfo").read_text())
         cpu = found.group(1) if found else ""
+    ram = None
+    if Path("/proc/meminfo").is_file():
+        match = re.search(r"MemTotal:\s*(\d+)\s+kB", Path("/proc/meminfo").read_text())
+        ram = int(match.group(1)) * 1024 if match else None
     return {"os": platform.platform(), "cpu": cpu, "logical_cpus": os.cpu_count(),
+            "ram_bytes": ram,
             "gcc": command_output(["gcc", "--version"]).split("\n")[0],
             "gpu": command_output(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"]),
             "time": time.strftime("%Y-%m-%d %H:%M:%S")}
@@ -135,7 +140,14 @@ def benchmark_stage(kernels, size_names, threads, runs, seed, out):
     manifest_path = out / "candidates.json"
     records = json.loads(manifest_path.read_text()) if manifest_path.is_file() else []
     if not records:
-        print("No LLM candidates found: benchmarking V1-V3 only.")
+        raise SystemExit(f"No candidates in {manifest_path}; run --stage generate or copy a recorded manifest")
+    if len({(r["kernel"], r["generation_id"]) for r in records}) != len(records):
+        raise SystemExit("Duplicate kernel/generation_id entries in candidates.json")
+    for record in records:
+        for key in ("v4_file", "final_file"):
+            value = record.get(key)
+            if value and (Path(value).is_absolute() or not (ROOT / value).is_file()):
+                raise SystemExit(f"Missing or invalid candidate file: {value}")
     fixed = max(threads)
     rec = Recorder()
     build_root = ROOT / "build/m5"
@@ -230,6 +242,13 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out", default="results")
     args = parser.parse_args()
+
+    if args.runs < 1 or args.seed < 0:
+        parser.error("--runs must be positive and --seed must be nonnegative")
+    if not args.threads or any(p < 1 or p > cpus for p in args.threads):
+        parser.error(f"--threads must be between 1 and {cpus} on this machine")
+    if args.stage in ("all", "benchmark") and not command_output(["gcc", "--version"]):
+        parser.error("GCC with OpenMP is required for benchmarking")
 
     os.chdir(ROOT)  # M3 uses repository-relative paths
     out = ROOT / args.out

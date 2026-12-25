@@ -1,0 +1,17 @@
+{
+  "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "logical_cpus": 20,
+  "ram_bytes": 12346630144,
+  "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "time": "2026-12-25 04:04:32",
+  "threads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "runs": 5,
+  "seed": 42
+}

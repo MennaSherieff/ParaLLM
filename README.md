@@ -1,5 +1,44 @@
 # ParaLLM
 
+## Current integrated workflow (main, 25 December 2026)
+
+The integrated pipeline is in `main.py`: V1 sequential, V2 GCC automatic
+parallelization, V3 manual OpenMP, V4 the first LLM attempt, and V5 bounded
+repair plus thread selection. The older member status and preliminary M2 results
+below are historical notes, not the current project status.
+
+Requirements: Python 3.10+, GCC with OpenMP, and GNU `nm`; Gprof needs GNU
+binutils. Ollama is needed only to generate new candidates. Use the same Linux
+machine for all **final correctness checks and V1–V5 timing**. The checked-in
+`results/environment.json` identifies the prior four logical CPU WSL2 timing
+machine. Candidate generation used a Tesla T4 separately; generation time is
+not included in kernel runtime.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q tests
+mkdir -p results/new_run
+cp results/candidates.json results/new_run/candidates.json
+python main.py --stage benchmark --threads 1 2 4 --runs 5 --seed 42 --out results/new_run
+```
+
+The benchmark command reads `results/new_run/candidates.json`. Run
+`python main.py --stage generate` with Ollama to create
+new candidates. Keep the generated manifest and timed results together. For
+profiling, call `src.profiler.profile_kernel` for each kernel on the timing
+machine and save the reports in `results/profiling/`.
+
+The recorded M5 experiment has 18 generation sets: 12 first attempts validated,
+13 final candidates validated, one successful repair, and five sequential
+fallbacks. Prefix sum has no validated generated candidate. These denominators
+must accompany figures and paper claims. The current results use one input seed
+(42), so further seeds are needed for stronger correctness evidence. Small
+microsecond timings are noisy; interpret medium and large workloads with spread.
+
+The course specification additionally requires a 4–6 page, 10 pt IEEE term
+paper. The paper and presentation are separate deliverables and should cite
+freshly verified results from the designated timing machine.
+
 An LLM-driven framework for automatic C code parallelization, OpenMP generation, correctness validation, and performance optimization.
 
 Pipeline: sequential C kernel → LLM writes OpenMP → compile → validate → repair (max 3 tries) → choose fastest thread count.
