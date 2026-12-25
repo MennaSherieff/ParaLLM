@@ -77,8 +77,8 @@ SLIDES = [
     ("Pipeline", "Sequential C → Qwen2.5-Coder 3B → GCC compile → output validation\nFailure → diagnostic feedback, at most three attempts\nNo valid candidate → explicit sequential fallback\nValid candidate → tune threads and confirm with fresh runs"),
     ("Correctness results", "18 generation trials: three per kernel\n12/18 validated on first attempt (66.7%)\n13/18 validated after repair (72.2%)\nOne repair succeeded; five fell back\nPrefix sum: 0/3 validated"),
     ("Primary experiment: Ohoud's laptop", "Intel i3-1005G1, two physical cores, four logical CPUs\nWSL2, GCC 15.2.0, seed 42, five repetitions\nSix kernels × three sizes × methods V1–V5\nGCC did not parallelize the tested kernels\nSmall workloads and thread contention produce noisy timing"),
-    ("Separate medium-size rerun", "Intel i7-13650HX, 20 logical CPUs, WSL2, GCC 15.2.0\nSix kernels, medium size only, threads 1/2/4/8\n123 project tests passed; three skipped\nV5 selection: 11 parallel speedups, two safe abstentions, five fallbacks\nNever combine timings across the two computers"),
-    ("Interpretation and limits", "LLM output needs compile and correctness gates.\nSafe abstention and fallback are not parallel speedups.\nOne timing seed, six kernels, WSL2 variability, and limited primary CPU capacity constrain generalization.\nReport medians and spread; avoid universal speedup claims."),
+    ("Separate medium-size rerun", "Intel i7-13650HX, 20 logical CPUs, WSL2, GCC 15.2.0\nSix kernels, medium size only, threads 1/2/4/8\n123 project tests passed; three skipped\nGprof reports and GCC loop diagnostics saved on this host\nNever combine timings across the two computers"),
+    ("Interpretation and limits", "LLM output needs compile and correctness gates.\nFixed-4 versus selected: median ratio 1.06 across 39 primary-host pairs; 25 faster, 14 slower.\nThis cross-phase comparison is descriptive, not a causal speedup estimate.\nOne timing seed, six kernels, WSL2 variability, and limited primary CPU capacity constrain generalization."),
     ("Conclusion and discussion", "ParaLLM integrates generation, validation, bounded repair, and thread selection.\nCandidate correctness improved from 12/18 to 13/18.\nThe strongest claim is a working, auditable pipeline with honest failures.\nQuestions: why did prefix sum fail, why did GCC abstain, and how does hardware affect timing?"),
 ]
 
@@ -108,7 +108,5 @@ def build_slides():
 
 
 if __name__ == "__main__":
-    build_pdf()
     build_slides()
-    print(PDF)
     print(ROOT / "presentation/ParaLLM_presentation.pptx")

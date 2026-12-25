@@ -1,0 +1,44 @@
+{
+  "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "method": "gcc -O2 -pg; shared timing driver; sequential only; seed 42; one warmup",
+  "profiles": [
+    {
+      "kernel": "array_sum",
+      "size": 10000000,
+      "runs": 50,
+      "report": "array_sum_gprof.txt"
+    },
+    {
+      "kernel": "vector_add",
+      "size": 10000000,
+      "runs": 50,
+      "report": "vector_add_gprof.txt"
+    },
+    {
+      "kernel": "matrix_multiply",
+      "size": 512,
+      "runs": 5,
+      "report": "matrix_multiply_gprof.txt"
+    },
+    {
+      "kernel": "moving_average",
+      "size": 1000000,
+      "runs": 5,
+      "report": "moving_average_gprof.txt"
+    },
+    {
+      "kernel": "prefix_sum",
+      "size": 10000000,
+      "runs": 50,
+      "report": "prefix_sum_gprof.txt"
+    },
+    {
+      "kernel": "histogram",
+      "size": 10000000,
+      "runs": 50,
+      "report": "histogram_gprof.txt"
+    }
+  ]
+}

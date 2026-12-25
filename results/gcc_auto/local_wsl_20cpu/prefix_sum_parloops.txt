@@ -1,0 +1,79 @@
+
+;; Function prefix_sum_seq (prefix_sum_seq, funcdef_no=0, decl_uid=2982, cgraph_uid=1, symbol_order=0)
+
+Trying loop 1 as candidate
+loop 1 is innermost
+Analyzing # of iterations of loop 1
+  exit condition [1, + , 1](no_overflow) < n_14(D)
+  bounds on difference of bases: -1 ... 18446744073709551614
+  result:
+    zero if n_14(D) == 0
+    # of iterations n_14(D) + 18446744073709551615, bounded by 18446744073709551614
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: note:  === vect_analyze_loop_form ===
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: note:  using as main loop exit: 3 -> 7 [AUX: (nil)]
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: note:   === get_loop_niters ===
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: note:   Loop has 1 exits.
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: note:   Analyzing exit 0...
+Analyzing # of iterations of loop 1
+  exit condition [1, + , 1](no_overflow) < n_14(D)
+  bounds on difference of bases: -1 ... 18446744073709551614
+  result:
+    zero if n_14(D) == 0
+    # of iterations n_14(D) + 18446744073709551615, bounded by 18446744073709551614
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: note:   All loop exits successfully analyzed.
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: note:  Symbolic number of iterations is (n_14(D) - (size_t) (n_14(D) != 0)) + 1
+/mnt/d/Semester 7/Parallel Computing/Project/ParaLLM/.project_main/benchmarks/sequential/prefix_sum.c:4:6: missed: reduction used in loop.
+  FAILED: scalar dependency between iterations
+void prefix_sum_seq (const double * input, double * output, size_t n)
+{
+  size_t i;
+  double sum;
+  _Bool _1;
+  _Bool _2;
+  long unsigned int _4;
+  const double * _5;
+  double _6;
+  double * _7;
+  _Bool _19;
+  _Bool _20;
+  _Bool _23;
+
+  <bb 2> [local count: 271146927]:
+  _1 = input_12(D) == 0B;
+  _2 = output_13(D) == 0B;
+  _19 = n_14(D) == 0;
+  _23 = _2 | _19;
+  _20 = _1 | _23;
+  if (_20 != 0)
+    goto <bb 4>; [56.44%]
+  else
+    goto <bb 5>; [43.56%]
+
+  <bb 5> [local count: 118111601]:
+
+  <bb 3> [local count: 955630224]:
+  # sum_24 = PHI <sum_16(6), 0.0(5)>
+  # i_25 = PHI <i_18(6), 0(5)>
+  _4 = i_25 * 8;
+  _5 = input_12(D) + _4;
+  _6 = *_5;
+  sum_16 = _6 + sum_24;
+  _7 = output_13(D) + _4;
+  *_7 = sum_16;
+  i_18 = i_25 + 1;
+  if (n_14(D) > i_18)
+    goto <bb 6>; [87.64%]
+  else
+    goto <bb 7>; [12.36%]
+
+  <bb 6> [local count: 837518623]:
+  goto <bb 3>; [100.00%]
+
+  <bb 7> [local count: 118111601]:
+
+  <bb 4> [local count: 271146927]:
+  return;
+
+}
+
+

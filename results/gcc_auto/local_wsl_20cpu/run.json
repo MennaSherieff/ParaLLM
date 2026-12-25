@@ -1,0 +1,38 @@
+[
+  {
+    "kernel": "array_sum",
+    "parallel_runtime_call": false,
+    "report": "array_sum_parloops.txt",
+    "flags": "-O3 -ftree-parallelize-loops=4"
+  },
+  {
+    "kernel": "vector_add",
+    "parallel_runtime_call": false,
+    "report": "vector_add_parloops.txt",
+    "flags": "-O3 -ftree-parallelize-loops=4"
+  },
+  {
+    "kernel": "matrix_multiply",
+    "parallel_runtime_call": false,
+    "report": "matrix_multiply_parloops.txt",
+    "flags": "-O3 -ftree-parallelize-loops=4"
+  },
+  {
+    "kernel": "moving_average",
+    "parallel_runtime_call": false,
+    "report": "moving_average_parloops.txt",
+    "flags": "-O3 -ftree-parallelize-loops=4"
+  },
+  {
+    "kernel": "prefix_sum",
+    "parallel_runtime_call": false,
+    "report": "prefix_sum_parloops.txt",
+    "flags": "-O3 -ftree-parallelize-loops=4"
+  },
+  {
+    "kernel": "histogram",
+    "parallel_runtime_call": false,
+    "report": "histogram_parloops.txt",
+    "flags": "-O3 -ftree-parallelize-loops=4"
+  }
+]
